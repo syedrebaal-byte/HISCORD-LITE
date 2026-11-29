@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --hc-bg-rail: #1e1f22;
+    --hc-bg-sidebar: #2b2d31;
+    --hc-bg-chat: #313338;
+    --hc-bg-surface: #232428;
+    --hc-bg-floating: #111214;
+    --hc-bg-hover: rgba(78, 80, 88, 0.35);
+    --hc-bg-active: rgba(78, 80, 88, 0.55);
+    --hc-border: rgba(255, 255, 255, 0.06);
+    --hc-text-primary: #f2f3f5;
+    --hc-text-secondary: #b5bac1;
+    --hc-text-muted: #80848e;
+    --hc-blurple: #5865f2;
+    --hc-blurple-hover: #4752c4;
+    --hc-green: #23a55a;
+    --hc-amber: #f0b232;
+    --hc-red: #f23f43;
+  }
+
+  html:not(.dark) {
+    --hc-bg-rail: #e3e5e8;
+    --hc-bg-sidebar: #f2f3f5;
+    --hc-bg-chat: #ffffff;
+    --hc-bg-surface: #ebedef;
+    --hc-bg-floating: #ffffff;
+    --hc-bg-hover: rgba(116, 127, 141, 0.14);
+    --hc-bg-active: rgba(116, 127, 141, 0.24);
+    --hc-border: rgba(0, 0, 0, 0.08);
+    --hc-text-primary: #060607;
+    --hc-text-secondary: #4e5058;
+    --hc-text-muted: #6d6f78;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--hc-bg-rail);
+    color: var(--hc-text-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek Discord-style scrollbars */
+.hc-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.hc-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hc-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(26, 27, 30, 0.65);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.hc-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(26, 27, 30, 0.9);
+}
+.hc-scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+.hc-scroll-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Keyframes for Unlocked Animated Nameplates, Avatar Decorations & Profile Effects */
+@keyframes hc-gradient-flow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes hc-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hc-spin-reverse {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes hc-float-bob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes hc-scanline {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+@keyframes hc-pulse-ring {
+  0%, 100% { opacity: 0.72; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.045); }
+}
+
+@keyframes hc-glitch-jitter {
+  0%, 92%, 100% { transform: translate(0, 0); }
+  94% { transform: translate(-1.5px, 1px); }
+  96% { transform: translate(1.5px, -1px); }
+  98% { transform: translate(-1px, -1px); }
+}
+
+@keyframes hc-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes hc-petal-fall {
+  0% { transform: translateY(-10%) translateX(0px) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.85; }
+  100% { transform: translateY(115%) translateX(28px) rotate(240deg); opacity: 0; }
+}
+
+@keyframes hc-rain-drop {
+  0% { transform: translateY(-20%); opacity: 0; }
+  20% { opacity: 0.7; }
+  100% { transform: translateY(130%); opacity: 0; }
+}
+
+@keyframes hc-holo-sweep {
+  0% { transform: translateX(-100%) skewX(-18deg); }
+  100% { transform: translateX(200%) skewX(-18deg); }
+}
+
+/* Unlocked Nameplate Classes */
+.nameplate-aurora_wave {
+  background: linear-gradient(115deg, rgba(16, 185, 129, 0.22), rgba(88, 101, 242, 0.28), rgba(14, 165, 233, 0.22), rgba(16, 185, 129, 0.22));
+  background-size: 260% 260%;
+  animation: hc-gradient-flow 6s ease infinite;
+}
+
+.nameplate-sakura_drift {
+  background: linear-gradient(115deg, rgba(244, 114, 182, 0.22), rgba(168, 85, 247, 0.2), rgba(251, 113, 133, 0.24));
+  background-size: 240% 240%;
+  animation: hc-gradient-flow 7s ease infinite;
+}
+
+.nameplate-cyber_scan {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.7), rgba(6, 182, 212, 0.22), rgba(15, 23, 42, 0.7));
+  background-size: 220% 100%;
+  animation: hc-gradient-flow 4s linear infinite;
+}
+
+.nameplate-flame_aura {
+  background: linear-gradient(115deg, rgba(239, 68, 68, 0.24), rgba(245, 158, 11, 0.24), rgba(220, 38, 38, 0.22));
+  background-size: 240% 240%;
+  animation: hc-gradient-flow 4.5s ease infinite;
+}
+
+.nameplate-starfield {
+  background: radial-gradient(circle at 20% 50%, rgba(129, 140, 248, 0.25), transparent 55%),
+              radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.22), transparent 50%),
+              linear-gradient(120deg, rgba(15, 23, 42, 0.75), rgba(30, 27, 75, 0.75));
+  background-size: 200% 200%;
+  animation: hc-gradient-flow 8s ease infinite;
+}
+
+.nameplate-prism_glass {
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.14), rgba(99, 102, 241, 0.24), rgba(45, 212, 191, 0.2), rgba(244, 114, 182, 0.2));
+  background-size: 300% 300%;
+  animation: hc-gradient-flow 5.5s ease infinite;
+}
+
+.nameplate-obsidian_gold {
+  background: linear-gradient(115deg, rgba(24, 24, 27, 0.85), rgba(234, 179, 8, 0.26), rgba(24, 24, 27, 0.85));
+  background-size: 260% 260%;
+  animation: hc-gradient-flow 5s ease infinite;
+}
+
+.nameplate-neon_pulse {
+  background: linear-gradient(115deg, rgba(88, 101, 242, 0.34), rgba(236, 72, 153, 0.28), rgba(88, 101, 242, 0.34));
+  background-size: 260% 260%;
+  animation: hc-gradient-flow 3.8s ease infinite;
+}
+
+.animate-spin-slow {
+  animation: hc-spin-slow 8s linear infinite;
+}
+.animate-spin-reverse {
+  animation: hc-spin-reverse 11s linear infinite;
+}
+.animate-float-bob {
+  animation: hc-float-bob 2.8s ease-in-out infinite;
+}
+.animate-pulse-ring {
+  animation: hc-pulse-ring 2.2s ease-in-out infinite;
+}
+.animate-glitch-jitter {
+  animation: hc-glitch-jitter 3.2s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nameplate-aurora_wave,
+  .nameplate-sakura_drift,
+  .nameplate-cyber_scan,
+  .nameplate-flame_aura,
+  .nameplate-starfield,
+  .nameplate-prism_glass,
+  .nameplate-obsidian_gold,
+  .nameplate-neon_pulse,
+  .animate-spin-slow,
+  .animate-spin-reverse,
+  .animate-float-bob,
+  .animate-pulse-ring,
+  .animate-glitch-jitter {
+    animation: none !important;
+  }
+}
